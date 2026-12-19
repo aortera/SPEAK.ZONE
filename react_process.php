@@ -26,10 +26,9 @@ if ($id <= 0 || !isset($cols[$type])) {
     exit;
 }
 
-function change(mysqli $conn, string $col, int $delta, int $id) {
+function change(PDO $conn, string $col, int $delta, int $id) {
     $stmt = $conn->prepare("UPDATE posts SET $col = GREATEST($col + ?, 0) WHERE id = ?");
-    $stmt->bind_param('ii', $delta, $id);
-    $stmt->execute();
+    $stmt->execute([$delta, $id]);
 }
 
 $_SESSION['reacted'] ??= [];

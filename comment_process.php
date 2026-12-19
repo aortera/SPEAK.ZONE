@@ -29,9 +29,8 @@ $current_time = date('Y-m-d H:i:s');
 
 try {
     $stmt = $conn->prepare("INSERT INTO comments (post_id, username, content, created_at) VALUES (?, ?, ?, ?)");
-    $stmt->bind_param('isss', $post_id, $_SESSION['user'], $content, $current_time);
-    $stmt->execute();
-} catch (mysqli_sql_exception $e) {
+    $stmt->execute([$post_id, $_SESSION['user'], $content, $current_time]);
+} catch (PDOException $e) {
     echo "<script>alert('댓글을 등록할 수 없습니다.'); location.href = 'index.php';</script>";
     exit;
 }

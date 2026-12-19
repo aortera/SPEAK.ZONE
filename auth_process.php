@@ -29,9 +29,8 @@ function checkID($conn, $id, $login) {
     }
 
     $stmt = $conn->prepare("SELECT pw FROM users WHERE username = ?");
-    $stmt->bind_param('s', $id);
-    $stmt->execute();
-    $user = $stmt->get_result()->fetch_assoc();
+    $stmt->execute([$id]);
+    $user = $stmt->fetch();
 
     if ($user && !$login) {
         $_SESSION['error'] = '아이디가 이미 존재합니다.';
@@ -97,21 +96,19 @@ if ($action == 'signup') {
     try {
         $hash = password_hash($pw, PASSWORD_DEFAULT);
         $stmt = $conn->prepare("INSERT INTO users (username, pw, created_at) VALUES (?, ?, ?)");
-        $stmt->bind_param('sss', $id, $hash, $current_time);
-        $stmt->execute();
+        $stmt->execute([$id, $hash, $current_time]);
 
         $_SESSION['user'] = $id;
         $success = true;
         session_regenerate_id(true);
-    } catch (mysqli_sql_exception $e) {
+    } catch (PDOException $e) {
         $_SESSION['error'] = '회원가입에 실패했습니다.';
         $fail_reason = 'system error';
     }
 } elseif ($action == 'login') {
     $stmt = $conn->prepare("SELECT pw FROM users WHERE username = ?");
-    $stmt->bind_param('s', $id);
-    $stmt->execute();
-    $user = $stmt->get_result()->fetch_assoc();
+    $stmt->execute([$id]);
+    $user = $stmt->fetch();
 
     if ($user && password_verify($pw, $user['pw'])) {
         $_SESSION['user'] = $id;

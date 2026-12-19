@@ -25,9 +25,10 @@ try {
     if ($type == 'post') {
         if ($query != '') {
             $stmt = $conn->prepare("SELECT * FROM posts WHERE (title LIKE ? OR content LIKE ? OR category LIKE ?) ORDER BY $order_sql");
-            $stmt->bind_param('sss', $param, $param, $param);
+            $stmt->execute([$param, $param, $param]);
         } else {
             $stmt = $conn->prepare("SELECT * FROM posts ORDER BY $order_sql");
+            $stmt->execute();
         }
     }
     // else {
@@ -40,11 +41,10 @@ try {
     //     }
     // }
 
-    $stmt->execute();
-    $posts = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
-    $stmt->close();
+    
+    $posts = $stmt->fetchAll();
 
-} catch (mysqli_sql_exception $e) {
+} catch (PDOException $e) {
     error_log('게시물을 불러오는 데 실패했습니다. ' . $e->getMessage());
     $posts = [];
 }

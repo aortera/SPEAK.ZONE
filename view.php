@@ -5,9 +5,8 @@ require 'db.php';
 $id = (int)($_GET['id'] ?? 0);
 
 $stmt = $conn->prepare("SELECT * FROM posts WHERE id = ?");
-$stmt->bind_param('i', $id);
-$stmt->execute();
-$post = $stmt->get_result()->fetch_assoc();
+$stmt->execute([$id]);
+$post = $stmt->fetch();
 
 if (!$post) {
     http_response_code(404);
@@ -15,29 +14,25 @@ if (!$post) {
 }
 
 $stmt = $conn->prepare("SELECT * FROM comments WHERE post_id = ? ORDER BY id DESC");
-$stmt->bind_param('i', $id);
-$stmt->execute();
-$comments = $stmt->get_result()->fetch_all(MYSQLI_ASSOC);
+$stmt->execute([$id]);
+$comments = $stmt->fetchAll();
 
 $_SESSION['viewed'] ??= [];
 if (!in_array($id, $_SESSION['viewed'], true)) {
     $stmt = $conn->prepare("UPDATE posts SET views = views + 1 WHERE id = ?");
-    $stmt->bind_param('i', $id);
-    $stmt->execute();
+    $stmt->execute([$id]);
     $_SESSION['viewed'][] = $id;
 }
 
 $reacted = $_SESSION['reacted'][$id] ?? null;
 
 $stmt = $conn->prepare("SELECT id, title, username, category, created_at FROM posts WHERE id < ? ORDER BY id DESC LIMIT 1");
-$stmt->bind_param('i', $id);
-$stmt->execute();
-$prev = $stmt->get_result()->fetch_assoc();
+$stmt->execute([$id]);
+$prev = $stmt->fetch();
 
 $stmt = $conn->prepare("SELECT id, title, username, category, created_at FROM posts WHERE id > ? ORDER BY id ASC LIMIT 1");
-$stmt->bind_param('i', $id);
-$stmt->execute();
-$next = $stmt->get_result()->fetch_assoc();
+$stmt->execute([$id]);
+$next = $stmt->fetch();
 
 ?>
 

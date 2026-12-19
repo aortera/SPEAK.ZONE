@@ -1,6 +1,4 @@
 <?php
-mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-
 $cfg = file_exists(__DIR__ . '/config.local.php')
     ? require __DIR__ . '/config.local.php'
     : [
@@ -11,23 +9,37 @@ $cfg = file_exists(__DIR__ . '/config.local.php')
         'pass' => getenv('DB_PASS'),
     ];
 
-if (getenv('DB_CA_B64')) {
+$caB64 = getenv('DB_CA_B64');
+
+if ($caB64 !== false && $caB64 !== '') {
     $ca = sys_get_temp_dir() . '/ca.pem';
+
     if (!file_exists($ca)) {
-        file_put_contents($ca, base64_decode(getenv('DB_CA_B64')));
+        $decoded = base64_decode($caB64, true);
+
+        if ($decoded === false || file_put_contents($ca, $decoded) === false) {
+            throw new RuntimeException('CA 인증서를 생성할 수 없습니다.');
+        }
     }
 }
 else 
-    $ca = __DIR__ . '/ca.pem';
+    $ca = realpath(__DIR__ . '/ca.pem');
 
+if ($ca === false || !file_exists($ca)) {
+    throw new RuntimeException('CA 인증서 파일을 찾을 수 없습니다.');
+}
 
-$conn = mysqli_init();
-$conn->ssl_set(null, null, $ca, null, null);
-$conn->real_connect(
-    $cfg['host'], $cfg['user'], $cfg['pass'],
-    $cfg['name'], (int)$cfg['port'], null, MYSQLI_CLIENT_SSL
-);
-$conn->set_charset('utf8mb4');
+$ca = str_replace('\\', '/', $ca);
+
+$dsn = "pgsql:host={$cfg['host']};port={$cfg['port']};dbname={$cfg['name']};sslmode=verify-full;sslrootcert={$ca}";
+
+$conn = new PDO($dsn, $cfg['user'], $cfg['pass'], [
+    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    PDO::ATTR_EMULATE_PREPARES => false,
+    PDO::MYSQL_ATTR_SSL_CA => $ca
+]);
+
 date_default_timezone_set('Asia/Seoul');
 
 if (!function_exists('timeAgo')) {
