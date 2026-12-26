@@ -1,8 +1,9 @@
 <?php
 session_start();
 
-require 'db.php';
-require 'get_posts.php';
+require_once 'db.php';
+require_once 'get_posts.php';
+require_once __DIR__ . '/visitor.php';
 
 $stmt = $conn->prepare("SELECT category, COUNT(*) AS post_count FROM posts GROUP BY category ORDER BY post_count DESC LIMIT 5");
 $stmt->execute();
@@ -18,6 +19,7 @@ $popularUsers = $stmt->fetchAll();
 
 $stmt = null;
 
+$adminUsernames = $conn->query("SELECT username FROM admin_accounts WHERE enabled = TRUE")->fetchAll(PDO::FETCH_COLUMN);
 ?>
 
 <!DOCTYPE html>
@@ -39,12 +41,12 @@ $stmt = null;
 <body>
 <main>
     <a href="index.php" class="logo">SPEAK.ZONE</a>
-    <?php if (isset($_SESSION['user']) && $_SESSION['user'] == 'admin'): ?>
+    <?php if (isset($_SESSION['user']) && in_array($_SESSION['user'], $adminUsernames, true)): ?>
         <div>
             <h1>환영합니다, <a href="#" title="내 계정"><?php echo htmlspecialchars($_SESSION['user']) ?></a>님!</h1>
             <a href="logout_process.php" title="로그아웃"><i class="ph ph-sign-out"></i></a>
         </div>
-        <h3>공지사항을 작성하고 유저들과 게시물을 검토하세요.</h3>
+        <h3>공지사항을 작성하고, 유저들과 게시물을 검토하고 로그를 확인하세요.</h3>
     <?php elseif (isset($_SESSION['user'])): ?>
         <div>
             <h1>환영합니다, <a href="#" title="내 계정"><?php echo htmlspecialchars($_SESSION['user']) ?></a>님!</h1>
@@ -84,7 +86,7 @@ $stmt = null;
             <?php if (!empty($popularUsers)): ?>
                 <?php foreach($popularUsers as $row): ?>
                     <li>
-                        <?php if($row['username'] == 'admin'): ?>
+                        <?php if (in_array($row['username'], $adminUsernames, true)): ?>
                             <a href="#" class="by_admin"><?= htmlspecialchars($row['username']) ?></a>
                         <?php else: ?>
                             <a href="#"><?= htmlspecialchars($row['username']) ?></a>
@@ -98,8 +100,8 @@ $stmt = null;
         </ol>
     </div>
     <div class="actions">
-        <?php if (isset($_SESSION['user']) && $_SESSION['user'] == 'admin'): ?>
-            <button onclick="openAdminPanel()">관리자 제어 패널 열기</button>
+        <?php if (isset($_SESSION['user']) && in_array($_SESSION['user'], $adminUsernames, true)): ?>
+            <button onclick="openAdminPanel()">관리자 페이지</button>
         <?php else: ?>
             <button onclick="viewAdminNotification()">관리자 공지 보기</button>
         <?php endif; ?>
@@ -108,7 +110,7 @@ $stmt = null;
         <button onclick="viewMyAccount()">내 계정</button>
     </div>
     <span class="copyright">
-        ⓒ 2026. <a href="https://dev-zzephyr.github.io/" target="_blank">zephyr</a> All rights reserved.
+        ⓒ 2026. <a href="https://aortera.github.io/" target="_blank">aortera</a> All rights reserved.
     </span>
 </main>
 <div class="articleArea">
@@ -131,7 +133,7 @@ $stmt = null;
         <a href="view.php?id=<?= (int) $post['id'] ?>" class="article">
             <div>
                 <div>
-                    <?php if ($post['username'] == 'admin'): ?>
+                    <?php if (in_array($post['username'], $adminUsernames, true)): ?>
                         <span class="by_admin"><?= htmlspecialchars($post['username']) ?></span>
                     <?php else: ?>
                         <span><?= htmlspecialchars($post['username']) ?></span>
@@ -151,10 +153,15 @@ $stmt = null;
     <?php endforeach; ?>
 </div>
 <script>
-    const auth = <?php echo isset($_SESSION['user']) ? ($_SESSION['user'] == 'admin' ? 2 : 1) : 0; ?>;
-    const currentQuery = '<?php echo $_GET['query'] ?? ''; ?>';
-    const currentType = '<?php echo $_GET['type'] ?? 'post'; ?>';
-    const currentSort = '<?php echo $_SESSION['sort'] ?? 'latest'; ?>';
+    const auth = <?php
+    echo !isset($_SESSION['user']) ? 0 : (
+        !empty($_SESSION['admin_authenticated']) ? 2 : 1
+    );
+    ?>;
+
+    const currentQuery = <?= json_encode($_GET['query'] ?? '', JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>;
+    const currentType = <?= json_encode($_GET['type'] ?? 'post', JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>;
+    const currentSort = <?= json_encode($_SESSION['sort'] ?? 'latest', JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>;
     
     document.querySelector("input#query").value = currentQuery;
     document.querySelector("select#type").value = currentType;

@@ -301,17 +301,17 @@ body {
 .container #comments h3 {
   margin-bottom: 10px;
 }
-.container #comments form {
+.container #comments > form {
   height: 130px;
   display: flex;
   position: relative;
 }
-.container #comments form textarea {
+.container #comments > form textarea {
   width: 100%;
   height: 100%;
   border-radius: 5px;
 }
-.container #comments form button {
+.container #comments > form button {
   width: 60px;
   height: 30px;
   background-color: #e0e0e0;
@@ -355,6 +355,22 @@ body {
   width: 100%;
   height: fit-content;
   color: #000;
+}
+.container #comments .reactions {
+  margin-top: 24px;
+}
+.container #comments .reactions form {
+  display: flex;
+  gap: 12px;
+}
+.container #comments .reactions button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3px;
+}
+.container #comments .reactions button.on {
+  color: #072ac8;
 }
 
 @media (max-width: 700px) {

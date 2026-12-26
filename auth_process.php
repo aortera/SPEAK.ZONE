@@ -91,7 +91,6 @@ if (!checkID($conn, $id, ($action == 'login' ? true : false)) || !checkPW($pw)) 
 
 $current_time = date('Y-m-d H:i:s');
 
-
 if ($action == 'signup') {
     try {
         $hash = password_hash($pw, PASSWORD_DEFAULT);

@@ -26,7 +26,7 @@ function log_access(PDO $conn) {
         $stmt = $conn->prepare('INSERT INTO access_logs (username, ip, method, path, user_agent, created_at) VALUES (?, ?, ?, ?, ?, ?)');
         $stmt->execute([$username, $ip, $method, $path, $ua, $current_time]);
 
-        if (random_int(1, 200) === 1) cleanup_logs($conn);
+        if (random_int(1, 200) == 1) cleanup_logs($conn);
     } catch (Throwable $e) {
         error_log('log_access failed ' . $e->getMessage());
     }

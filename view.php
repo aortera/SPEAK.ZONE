@@ -13,9 +13,18 @@ if (!$post) {
     exit('존재하지 않는 게시물입니다.');
 }
 
-$stmt = $conn->prepare("SELECT * FROM comments WHERE post_id = ? ORDER BY id DESC");
-$stmt->execute([$id]);
-$comments = $stmt->fetchAll();
+$currentUser = $_SESSION['user'] ?? '';
+
+$stmt = $conn->prepare("
+    SELECT c.*, cr.reaction_type AS my_reaction
+    FROM comments c
+    LEFT JOIN comment_reactions cr
+        ON cr.comment_id = c.id AND cr.username = ?
+    WHERE c.post_id = ?
+    ORDER BY c.id DESC
+");
+$stmt->execute([$currentUser, $id]);
+$comments = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
 $_SESSION['viewed'] ??= [];
 if (!in_array($id, $_SESSION['viewed'], true)) {
@@ -34,6 +43,7 @@ $stmt = $conn->prepare("SELECT id, title, username, category, created_at FROM po
 $stmt->execute([$id]);
 $next = $stmt->fetch();
 
+$adminUsernames = $conn->query("SELECT username FROM admin_accounts WHERE enabled = TRUE")->fetchAll(PDO::FETCH_COLUMN);
 ?>
 
 <!DOCTYPE html>
@@ -62,7 +72,7 @@ $next = $stmt->fetch();
             </div>
             <div>
                 <ul>
-                    <?php if($post['username'] == 'admin'): ?>
+                    <?php if (in_array($post['username'], $adminUsernames, true)): ?>
                         <li class="by_admin"><?= htmlspecialchars($post['username']) ?></li>
                     <?php else: ?>
                         <li><?= htmlspecialchars($post['username']) ?></li>
@@ -90,6 +100,7 @@ $next = $stmt->fetch();
             <h3>댓글 (<?= count($comments) ?>개)</h3>
             <?php if (isset($_SESSION['user'])): ?>
                 <form method="post" action="comment_process.php">
+                    <input type="hidden" name="action" value="create">
                     <input type="hidden" name="post_id" value="<?= (int) $post['id'] ?>">
                     <textarea name="content" maxlength="300" placeholder="댓글을 작성하세요" required></textarea>
                     <button type="submit">등록</button>
@@ -99,17 +110,45 @@ $next = $stmt->fetch();
             <?php endif; ?>
             <ul>
                 <?php if (!empty($comments)): ?>
-                    <?php foreach($comments as $c): ?>
+                    <?php foreach ($comments as $c): ?>
                         <li>
                             <div>
-                                <?php if($c['username'] == 'admin'): ?>
+                                <?php if (in_array($c['username'], $adminUsernames, true)): ?>
                                     <span class="by_admin"><?= htmlspecialchars($c['username']) ?></span>
                                 <?php else: ?>
                                     <span><?= htmlspecialchars($c['username']) ?></span>
                                 <?php endif; ?>
+
                                 <span><?= timeAgo($c['created_at']) ?></span>
                             </div>
+
                             <p><?= htmlspecialchars($c['content']) ?></p>
+
+                            <div class="reactions">
+                                <?php if (isset($_SESSION['user'])): ?>
+                                    <form method="post" action="comment_process.php">
+                                        <input type="hidden" name="action" value="react">
+                                        <input type="hidden" name="comment_id" value="<?= (int)$c['id'] ?>">
+
+                                        <button type="submit" name="reaction_type" value="like" class="<?= $c['my_reaction'] === 'like' ? 'on' : '' ?>">
+                                            <i class="ph<?= $c['my_reaction'] === 'like' ? '-fill' : '' ?> ph-thumbs-up"></i>
+                                            <?= (int)$c['likes'] ?>
+                                        </button>
+
+                                        <button type="submit" name="reaction_type" value="dislike" class="<?= $c['my_reaction'] === 'dislike' ? 'on' : '' ?>">
+                                            <i class="ph<?= $c['my_reaction'] === 'dislike' ? '-fill' : '' ?> ph-thumbs-down"></i>
+                                            <?= (int)$c['hates'] ?>
+                                        </button>
+                                    </form>
+                                <?php else: ?>
+                                    <span>
+                                        <i class="ph ph-thumbs-up"></i> <?= (int)$c['likes'] ?>
+                                    </span>
+                                    <span>
+                                        <i class="ph ph-thumbs-down"></i> <?= (int)$c['hates'] ?>
+                                    </span>
+                                <?php endif; ?>
+                            </div>
                         </li>
                     <?php endforeach; ?>
                 <?php else: ?>

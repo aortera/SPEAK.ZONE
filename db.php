@@ -11,13 +11,13 @@ $cfg = file_exists(__DIR__ . '/config.local.php')
 
 $caB64 = getenv('DB_CA_B64');
 
-if ($caB64 !== false && $caB64 !== '') {
+if ($caB64 != false && $caB64 != '') {
     $ca = sys_get_temp_dir() . '/ca.pem';
 
     if (!file_exists($ca)) {
         $decoded = base64_decode($caB64, true);
 
-        if ($decoded === false || file_put_contents($ca, $decoded) === false) {
+        if ($decoded == false || file_put_contents($ca, $decoded) == false) {
             throw new RuntimeException('CA 인증서를 생성할 수 없습니다.');
         }
     }
@@ -25,7 +25,7 @@ if ($caB64 !== false && $caB64 !== '') {
 else 
     $ca = realpath(__DIR__ . '/ca.pem');
 
-if ($ca === false || !file_exists($ca)) {
+if ($ca == false || !file_exists($ca)) {
     throw new RuntimeException('CA 인증서 파일을 찾을 수 없습니다.');
 }
 

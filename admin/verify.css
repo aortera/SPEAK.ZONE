@@ -1,0 +1,206 @@
+@charset "UTF-8";
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Thin.woff2") format("woff2");
+  font-weight: 100;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraLight.woff2") format("woff2");
+  font-weight: 200;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PairToucan";
+  src: url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2607101653@peartoucan-bold/peartoucan-bold/PearToucan-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PairToucan";
+  src: url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2607101653@peartoucan-bold/peartoucan-bold/PearToucan-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PairToucan";
+  src: url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2607101653@peartoucan-bold/peartoucan-bold/PearToucan-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-weight: 400;
+  font-family: "Pretendard";
+}
+
+body {
+  user-select: none;
+  min-height: 100vh;
+  background-color: #f3f3f3;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.bold {
+  font-weight: 500;
+}
+
+.sub {
+  color: #555;
+}
+
+p {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+h1 {
+  font-weight: 500;
+  font-size: 28px;
+}
+
+h2 {
+  font-weight: 500;
+  font-size: 24px;
+}
+
+h3 {
+  font-size: 22px;
+}
+
+h4 {
+  font-size: 20px;
+}
+
+.by_admin::before {
+  content: "♔";
+  margin-right: 3px;
+}
+
+.logo {
+  font-family: "PairToucan";
+  font-size: 26px;
+  color: #072ac8;
+  display: block;
+  text-decoration: none;
+  width: fit-content;
+  margin-bottom: 28px;
+}
+.logo:hover {
+  text-decoration: none;
+}
+
+input {
+  outline: none;
+  height: 40px;
+  padding-inline: 15px;
+  border-radius: 5px;
+  border: 1px solid #c5c5c5;
+}
+
+button {
+  border-radius: 5px;
+  border: 1px solid #c5c5c5;
+  cursor: pointer;
+  background-color: #fff;
+}
+
+select {
+  border-radius: 5px;
+  border: 1px solid #c5c5c5;
+}
+
+textarea {
+  outline: none;
+  padding: 15px;
+  resize: none;
+  border: 1px solid #c5c5c5;
+}
+
+a {
+  color: #000;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+body {
+  padding: 30px;
+}
+
+p {
+  font-size: 20px;
+  margin-block: 10px;
+}
+
+button {
+  width: 70px;
+  height: 40px;
+  background-color: #072ac8;
+  color: #fff;
+  font-size: 14px;
+}
+
+input {
+  font-size: 14px;
+}
+
+label {
+  margin-right: 10px;
+}
+
+form {
+  margin-top: 50px;
+}

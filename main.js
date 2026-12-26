@@ -22,3 +22,11 @@ function viewMyAccount() {
         location.href = "auth.php";
     }
 }
+
+function openAdminPanel()
+{
+    if (auth == 2)
+        location.href = "../admin/index.php";
+    else if (auth == 1)
+        location.href = "../admin/verify.php";
+}

@@ -176,7 +176,7 @@ body
             margin-bottom: 10px;
         }
 
-        form
+        & > form
         {
             height: 130px;
             display: flex;
@@ -245,6 +245,30 @@ body
                     width: 100%;
                     height: fit-content;
                     color: #000;
+                }
+            }
+        }
+
+        .reactions
+        {
+            margin-top: 24px;
+
+            form
+            {
+                display: flex;
+                gap: 12px;
+            }
+
+            button
+            {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 3px;
+
+                &.on
+                {
+                    color: $key-color;
                 }
             }
         }

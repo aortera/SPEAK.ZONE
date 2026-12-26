@@ -1,0 +1,36 @@
+@use '../common' as *;
+
+body
+{
+    padding: 30px;
+}
+
+p
+{
+    font-size: 20px;
+    margin-block: 10px;
+}
+
+button
+{
+    width: 70px;
+    height: 40px;
+    background-color: $key-color;
+    color: #fff;
+    font-size: 14px;
+}
+
+input
+{
+    font-size: 14px;
+}
+
+label
+{
+    margin-right: 10px;
+}
+
+form
+{
+    margin-top: 50px;
+}

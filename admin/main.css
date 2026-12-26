@@ -1,0 +1,348 @@
+@charset "UTF-8";
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Thin.woff2") format("woff2");
+  font-weight: 100;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraLight.woff2") format("woff2");
+  font-weight: 200;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pretendard";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/pretendard@1.0/Pretendard-Black.woff2") format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PairToucan";
+  src: url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2607101653@peartoucan-bold/peartoucan-bold/PearToucan-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PairToucan";
+  src: url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2607101653@peartoucan-bold/peartoucan-bold/PearToucan-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "PairToucan";
+  src: url("https://cdn.jsdelivr.net/gh/Project-Noonnu/2607101653@peartoucan-bold/peartoucan-bold/PearToucan-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-weight: 400;
+  font-family: "Pretendard";
+}
+
+body {
+  user-select: none;
+  min-height: 100vh;
+  background-color: #f3f3f3;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.bold {
+  font-weight: 500;
+}
+
+.sub {
+  color: #555;
+}
+
+p {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+h1 {
+  font-weight: 500;
+  font-size: 28px;
+}
+
+h2 {
+  font-weight: 500;
+  font-size: 24px;
+}
+
+h3 {
+  font-size: 22px;
+}
+
+h4 {
+  font-size: 20px;
+}
+
+.by_admin::before {
+  content: "♔";
+  margin-right: 3px;
+}
+
+.logo {
+  font-family: "PairToucan";
+  font-size: 26px;
+  color: #072ac8;
+  display: block;
+  text-decoration: none;
+  width: fit-content;
+  margin-bottom: 28px;
+}
+.logo:hover {
+  text-decoration: none;
+}
+
+input {
+  outline: none;
+  height: 40px;
+  padding-inline: 15px;
+  border-radius: 5px;
+  border: 1px solid #c5c5c5;
+}
+
+button {
+  border-radius: 5px;
+  border: 1px solid #c5c5c5;
+  cursor: pointer;
+  background-color: #fff;
+}
+
+select {
+  border-radius: 5px;
+  border: 1px solid #c5c5c5;
+}
+
+textarea {
+  outline: none;
+  padding: 15px;
+  resize: none;
+  border: 1px solid #c5c5c5;
+}
+
+a {
+  color: #000;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+body {
+  padding: 30px;
+}
+
+.logo {
+  margin-bottom: 39px;
+}
+
+h1 a {
+  color: #072ac8;
+}
+
+button {
+  min-width: 30px;
+  height: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  transition: background-color 0.25s;
+  background-color: #fff;
+  border: 1px solid #c5c5c5;
+  border-radius: 5px;
+}
+button:hover {
+  background-color: #f0f0f0;
+}
+
+body > div {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.stats {
+  display: flex;
+  align-items: stretch;
+  gap: 15px;
+  margin-block: 30px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+.stats div {
+  flex-shrink: 0;
+  background-color: #fff;
+  border: 1px solid #c5c5c5;
+  padding: 24px;
+  border-radius: 5px;
+}
+.stats div h4 {
+  margin-bottom: 15px;
+  word-break: keep-all;
+}
+.stats div p {
+  text-align: right;
+  font-size: 35px;
+  font-variant-numeric: tabular-nums;
+}
+
+.recents {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+}
+.recents > div {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  background-color: #fff;
+  border: 1px solid #c5c5c5;
+  padding: 24px;
+  border-radius: 5px;
+}
+.recents > div h4 {
+  margin-bottom: 15px;
+}
+
+.wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+table th, table td {
+  padding: 14px 10px;
+  border-bottom: 1px solid #e5e5e5;
+  white-space: nowrap;
+  min-height: 48px;
+}
+table th:first-child, table td:first-child {
+  padding-left: 0;
+}
+table th:last-child, table td:last-child {
+  padding-right: 0;
+}
+table .content {
+  width: 300px;
+  max-height: 100px;
+  overflow-y: auto;
+  white-space: normal;
+  padding-right: 8px;
+}
+
+.admin_management td:last-child {
+  display: flex;
+  gap: 20px;
+}
+
+hr {
+  background-color: #072ac8;
+  width: 100%;
+  height: 30px;
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+hr::before {
+  content: "아래부터는 최고 관리자에게만 보이는 메뉴입니다.";
+  color: #fff;
+}
+
+.admin_management {
+  flex-shrink: 0;
+  background-color: #fff;
+  border: 1px solid #c5c5c5;
+  padding: 24px;
+  border-radius: 5px;
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.admin_management > form {
+  margin-bottom: 30px;
+  display: flex;
+}
+.admin_management > form button {
+  height: 40px;
+}
+.admin_management button {
+  min-width: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  transition: background-color 0.25s;
+  background-color: #fff;
+  border: 1px solid #c5c5c5;
+  border-radius: 5px;
+}
+.admin_management button:hover {
+  background-color: #f0f0f0;
+}
+
+@media (max-width: 1100px) {
+  .stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
